@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cay</title>
+  <meta name="description" content="CAY 仓：分享有趣、实用、好玩的东西。软件工具推荐与往期文章归档。">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --text: #161b26;
+      --text-soft: #5a6475;
+      --border: #e4e8ef;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --radius: 14px;
+      --max: 960px;
+    }
+    [data-theme="dark"] {
+      --bg: #11141c;
+      --surface: #191d28;
+      --text: #eef1f7;
+      --text-soft: #9aa4b8;
+      --border: #2b3242;
+      --accent: #8b83ff;
+      --accent-soft: #242340;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
+    .brand { font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--text-soft); white-space: nowrap; }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-btn {
+      flex: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px;
+      display: grid; place-items: center;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .hero { padding: 84px 0 68px; display: flex; align-items: center; gap: 48px; }
+    .avatar {
+      width: 148px; height: 148px; flex: none; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 34px; font-weight: 600; letter-spacing: -0.03em;
+      border: 1px solid var(--border);
+    }
+    .hero img.avatar { object-fit: cover; width: 148px; height: 148px; font-size: initial; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; color: var(--accent);
+      background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.03em; }
+    .lead { font-size: 17px; color: var(--text-soft); max-width: 540px; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 500;
+      border: 1px solid transparent; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border-color: var(--border); background: var(--surface); color: var(--text); }
+    .stats { display: flex; flex-wrap: wrap; gap: 28px; font-size: 13px; color: var(--text-soft); }
+    .stats strong { display: block; font-size: 20px; color: var(--text); font-weight: 600; letter-spacing: -0.02em; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-desc { color: var(--text-soft); margin: 0 0 32px; font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
+    .prose p { margin: 0 0 14px; color: var(--text-soft); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      font-size: 13px; padding: 8px 14px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card .app-icon {
+      width: 60px; height: 60px; border-radius: 14px; object-fit: cover;
+      border: 1px solid var(--border); margin-bottom: 16px; background: var(--bg);
+    }
+    .card .kicker { font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    .card h3 { font-size: 17px; margin: 0 0 8px; }
+    .card p { font-size: 14px; color: var(--text-soft); margin: 0 0 20px; flex: 1; }
+    .card a { font-size: 13px; color: var(--accent); font-weight: 500; }
+    .card-link-soon { font-size: 13px; color: var(--text-soft); }
+    .card-soon { background: transparent; border-style: dashed; }
+    .card-soon:hover { transform: none; border-color: var(--border); }
+
+    .post-list { border-top: 1px solid var(--border); }
+    .post {
+      display: flex; align-items: baseline; gap: 20px;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .post .num { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+    .post h3 { font-size: 16px; margin: 0 0 4px; font-weight: 500; }
+    .post p { font-size: 14px; color: var(--text-soft); margin: 0; }
+    .collection-entry { margin-top: 24px; }
+
+    .archive-list { border-top: 1px solid var(--border); }
+    .archive-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+    }
+    .archive-item .meta { min-width: 0; }
+    .archive-item h3 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+    .badge {
+      display: inline-block; font-size: 11px; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; margin-right: 8px;
+      vertical-align: 1px;
+    }
+    .archive-item .sub { font-size: 13px; color: var(--text-soft); }
+    .archive-item > a { font-size: 13px; color: var(--accent); white-space: nowrap; flex: none; }
+    .archive-item > a:hover { text-decoration: underline; }
+
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .contact-box h3 { font-size: 19px; margin: 0 0 6px; }
+    .contact-box p { margin: 0; color: var(--text-soft); font-size: 14px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer { padding: 32px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-soft); }
+    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 760px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 28px; padding: 56px 0 48px; }
+      .nav { flex-wrap: wrap; padding: 10px 0; }
+      .nav-links { gap: 16px; font-size: 13px; overflow-x: auto; }
+      .grid-2, .cards { grid-template-columns: 1fr; }
+      .post { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">CAY 仓<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#tools">软件工具</a>
+        <a href="#archive">往期文章</a>
+        <a href="#about">关于</a>
+        <a class="nav-cta" href="#contact">联系</a>
+        <button class="theme-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- 首屏：轻定位，不堆头衔 -->
+    <div class="hero">
+      <!-- 有头像时，把 div 换成：<img class="avatar" src="avatar.jpg" alt="CAY 仓头像"> -->
+      <div class="avatar" aria-label="CAY 仓标识">CAY</div>
+      <div>
+        <span class="eyebrow">CAY 仓</span>
+        <h1>分享有趣、实用、好玩的东西</h1>
+        <p class="lead">分享一些有趣实用好玩的：好用的软件工具、值得收藏的实用发现，以及慢慢攒起来的往期文章。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#tools">逛软件工具</a>
+          <a class="btn btn-ghost" href="#archive">看往期文章</a>
+        </div>
+        <div class="stats">
+          <div><strong>1000+</strong>全网粉丝</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 栏目一：软件工具（拿到下载链接后，把下面的 span 换成 <a href="下载链接">下载 App →</a>） -->
+    <section id="tools">
+      <h2 class="section-title">软件工具</h2>
+      <p class="section-desc">收集真正好用、值得放进收藏夹的软件与网站。</p>
+      <div class="cards">
+        <article class="card">
+          <img class="app-icon" src="linggan-jiji-icon.png" alt="灵感即记 App 图标">
+          <div class="kicker">自主 AI 开发</div>
+          <h3>灵感即记 App</h3>
+          <p>灵感一闪就随手记下，由我自主用 AI 开发的小工具。</p>
+          <span class="card-link-soon">下载链接待补充</span>
+        </article>
+        <article class="card card-soon">
+          <div class="kicker">持续更新</div>
+          <h3>更多工具陆续整理中</h3>
+          <p>好用的软件会继续放到这里，欢迎常来逛逛。</p>
+        </article>
+      </div>
+      <!-- 把下面的 href 换成「软件」合集的真实链接 -->
+      <div class="collection-entry">
+        <a class="btn btn-ghost" href="#tools">进入「软件」合集 →</a>
+      </div>
+    </section>
+
+    <!-- 栏目二：往期文章。每条把 href 换成真实链接、标题换成文章标题即可 -->
+    <section id="archive">
+      <h2 class="section-title">往期文章</h2>
+      <p class="section-desc">按时间倒序排列，点标题直达原文。</p>
+      <div class="archive-list">
+        <div class="archive-item">
+          <div class="meta">
+            <h3><span class="badge">软件</span>开源追番神器 AnimeFlow，全平台能用</h3>
+            <div class="sub">找番、追番、看番、弹幕一站搞定，全平台免费开源</div>
+          </div>
+          <a href="https://www.xiaoheihe.cn/app/bbs/link/54277305f84d?h_camp=link&amp;new_post_share_style_v2=1&amp;h_src=YXBwX3NoYXJl" target="_blank" rel="noopener noreferrer">阅读 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于：延续轻定位，不堆头衔 -->
+    <section id="about">
+      <h2 class="section-title">关于 CAY 仓</h2>
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="prose">
+          <p>这里不堆头衔，只放自己用过、觉得确实有用的东西。看到好工具就分享，遇到有意思的发现就拆开讲明白。</p>
+          <p>全网粉丝 1000+，谢谢每一个顺手点进来的你。如果有好玩的发现，也欢迎来聊。</p>
+        </div>
+        <div>
+          <h3 style="font-size:15px;margin:0 0 14px">这里有什么</h3>
+          <div class="tag-list">
+            <span class="tag">软件 · 工具推荐</span>
+            <span class="tag">往期文章 · 原文归档</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact">
+      <h2 class="section-title">联系我</h2>
+      <p class="section-desc">有好玩的工具想安利，或者想聊点什么，欢迎联系。</p>
+      <div class="contact-box">
+        <div>
+          <h3>有好东西？来聊聊</h3>
+          <p>wunaiqs55@qq.com</p>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="mailto:wunaiqs55@qq.com">发邮件</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© <span id="year"></span> CAY 仓</span>
+      <span>分享有趣、实用、好玩的东西</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var btn = document.getElementById('themeBtn');
+    var saved = localStorage.getItem('site-theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('site-theme', next);
+    });
+  </script>
+</body>
+</html>
