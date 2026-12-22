@@ -154,9 +154,15 @@
     .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
     @media (max-width: 760px) {
-      .hero { flex-direction: column; align-items: flex-start; gap: 28px; padding: 56px 0 48px; }
-      .nav { flex-wrap: wrap; padding: 10px 0; }
-      .nav-links { gap: 16px; font-size: 13px; overflow-x: auto; }
+      .hero {
+        flex-direction: column; align-items: center; text-align: center;
+        gap: 24px; padding: 48px 0 44px;
+      }
+      .hero .lead { margin-left: auto; margin-right: auto; }
+      .hero .actions, .hero .stats { justify-content: center; }
+      .nav { flex-wrap: wrap; padding: 12px 24px; gap: 10px; }
+      .nav-links { order: 2; width: 100%; gap: 18px; font-size: 13px; overflow-x: auto; }
+      .theme-btn { margin-left: auto; }
       .grid-2, .cards { grid-template-columns: 1fr; }
       .post { gap: 12px; }
     }
